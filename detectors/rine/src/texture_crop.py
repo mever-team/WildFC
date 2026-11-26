@@ -8,7 +8,7 @@ def histogram_entropy_response(image):
     """
     Calculates the entropy of the image.
     """
-    histogram, _ = np.histogram(image.flatten(), bins=256, range=(0, 1), density=True) 
+    histogram, _ = np.histogram(image.flatten(), bins=256, range=(0, 256)) 
     prob_dist = histogram / histogram.sum()
     entr = entropy(prob_dist + 1e-7, base=2)   
 
